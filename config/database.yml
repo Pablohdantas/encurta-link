@@ -6,10 +6,9 @@ default: &default
 development:
   <<: *default
   database: <%= ENV.fetch("POSTGRES_DB", "encurta_link_development") %>
-  username: <%= ENV.fetch("POSTGRES_USER") %>
-  password: <%= ENV.fetch("POSTGRES_PASSWORD") %>
+  username: <%= ENV.fetch("POSTGRES_USER", "") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD", "") %>
   host: <%= ENV.fetch("POSTGRES_HOST", "localhost") %>
-
 
 test:
   <<: *default
@@ -18,22 +17,8 @@ test:
   password: password
   host: localhost
 
-
 production:
-  primary: &primary_production
-    <<: *default
-    database: encurta_link_production
-    username: encurta_link
-    password: <%= ENV["ENCURTA_LINK_DATABASE_PASSWORD"] %>
-  cache:
-    <<: *primary_production
-    database: encurta_link_production_cache
-    migrations_paths: db/cache_migrate
-  queue:
-    <<: *primary_production
-    database: encurta_link_production_queue
-    migrations_paths: db/queue_migrate
-  cable:
-    <<: *primary_production
-    database: encurta_link_production_cable
-    migrations_paths: db/cable_migrate
+  <<: *default
+  database: <%= ENV.fetch("POSTGRES_DB") %>
+  username: <%= ENV.fetch("POSTGRES_USER", "") %>
+  password: <%= ENV.fetch("POSTGRES_PASSWORD", "") %>
