@@ -1,0 +1,68 @@
+
+# Ignore bundler config.
+/.bundle
+
+# Ignore a pasta das gems instaladas localmente
+/vendor/bundle
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs and temporary files
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# PID and storage files
+/tmp/pids/*
+!/tmp/pids/
+!/tmp/pids/.keep
+
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/
+!/tmp/storage/.keep
+
+# Precompiled assets
+/public/assets
+/app/assets/builds/*
+!/app/assets/builds/.keep
+
+# Rails master key (NUNCA envie este arquivo)
+/config/master.key
+
+# Arquivos de credenciais que não são criptografados
+/config/credentials/*.key
+
+# Node & Yarn
+node_modules/
+yarn-error.log
+npm-debug.log
+
+# Arquivos de banco de dados locais
+*.sqlite3
+*.sqlite3-journal
+
+# Coverage
+coverage/
+
+# Byebug / Pry history
+.byebug_history
+.pryrc
+
+# Editor / sistema / IDE
+*.swp
+*.swo
+*.bak
+*~
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
