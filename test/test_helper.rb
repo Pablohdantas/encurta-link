@@ -9,7 +9,7 @@ module ActiveSupport
     fixtures :all
 
     def sign_in_as(user)
-      post session_path, params: { email: user.email, password: "password" }
+      post session_url, params: { email_address: user.email_address, password: "password" }
     end
   end
 end
