@@ -1,0 +1,62 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "e9c6448eab4460e8b3e1971fd1cb039e36be71dda22ff1c0cf46b6436af5c8c6",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/links_controller.rb",
+      "line": 38,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(Link.find_by(:short_code => params[:short_code]).original_url, :allow_other_host => true, :status => :moved_permanently)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "LinksController",
+        "method": "redirect"
+      },
+      "user_input": "Link.find_by(:short_code => params[:short_code]).original_url",
+      "confidence": "Weak",
+      "cwe_id": [
+        601
+      ],
+      "note": ""
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "f63f5fecdf3307d7728a34666467fdedacf1c5e00411cddcd7cb73c7a3ab613d",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/links/index.html.erb",
+      "line": 65,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(truncate((Unresolved Model).new.original_url, :length => 50), (Unresolved Model).new.original_url, :target => \"_blank\", :class => \"hover:underline\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "LinksController",
+          "method": "create",
+          "line": 26,
+          "file": "app/controllers/links_controller.rb",
+          "rendered": {
+            "name": "links/index",
+            "file": "app/views/links/index.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "links/index"
+      },
+      "user_input": "(Unresolved Model).new.original_url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": ""
+    }
+  ],
+  "brakeman_version": "7.1.0"
+}
