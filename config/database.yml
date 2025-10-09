@@ -6,17 +6,20 @@ default: &default
 development:
   <<: *default
   database: <%= ENV.fetch("POSTGRES_DB", "encurta_link_development") %>
-  username: <%= ENV.fetch("POSTGRES_USER") %>
-  password: <%= ENV.fetch("POSTGRES_PASSWORD") %>
-  host: <%= ENV.fetch("POSTGRES_HOST", "localhost") %>
-
-test:
-  <<: *default
-  database: encurta_link_test
+  # Usa suas variáveis .env, mas tem um padrão para não quebrar o CI
   username: <%= ENV.fetch("POSTGRES_USER", "postgres") %>
   password: <%= ENV.fetch("POSTGRES_PASSWORD", "password") %>
   host: <%= ENV.fetch("POSTGRES_HOST", "localhost") %>
 
+# A configuração de teste é 100% isolada e segura para o CI.
+test:
+  <<: *default
+  database: encurta_link_test
+  username: postgres
+  password: password
+  host: localhost
+
+# A configuração de produção também precisa de padrões seguros.
 production:
   <<: *default
   database: <%= ENV.fetch("POSTGRES_DB", "encurta_link_production") %>
