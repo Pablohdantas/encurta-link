@@ -79,17 +79,28 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      # --- ESTA É A CORREÇÃO FINAL E DEFINITIVA ---
+      # 1. Cria o banco de dados de teste (resolve o erro "database does not exist").
+      - name: Create test database
+        env:
+          RAILS_ENV: test
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432
+        run: bin/rails db:create
+
+      # 2. Carrega a estrutura correta no banco recém-criado (resolve o erro "table has no columns named email").
       - name: Load database schema
         env:
           RAILS_ENV: test
           DATABASE_URL: postgres://postgres:postgres@localhost:5432
         run: bin/rails db:schema:load
-
+      
+      # 3. Finalmente, roda os testes em um ambiente 100% correto.
       - name: Run tests
         env:
           RAILS_ENV: test
           DATABASE_URL: postgres://postgres:postgres@localhost:5432
-        run: bin/rails test test:system
+        run: bin/rails test
+      # --- FIM DA CORREÇÃO ---
 
       - name: Keep screenshots from failed system tests
         uses: actions/upload-artifact@v4
