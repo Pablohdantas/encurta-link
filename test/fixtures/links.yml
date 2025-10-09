@@ -1,13 +1,9 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  original_url: MyText
-  short_code: MyString
-  clicks_count: 1
-  session_id: MyString
+  original_url: "https://www.google.com"
+  short_code: "google"
+  user: one  # <-- A MUDANÇA MAIS IMPORTANTE
 
 two:
-  original_url: MyText
-  short_code: MyString
-  clicks_count: 1
-  session_id: MyString
+  original_url: "https://www.github.com"
+  short_code: "github"
+  user: one  # <-- A MUDANÇA MAIS IMPORTANTE
