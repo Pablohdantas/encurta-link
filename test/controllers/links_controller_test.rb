@@ -20,10 +20,7 @@ class LinksControllerTest < ActionDispatch::IntegrationTest
 
   test "should redirect to original url" do
     link = links(:one)
-    # --- ESTA É A CORREÇÃO FINAL ---
-    # Trocamos pelo nome correto que encontramos, 'short_path'.
     get short_path(short_code: link.short_code)
-    # --- FIM DA CORREÇÃO ---
     assert_redirected_to link.original_url
   end
 end
