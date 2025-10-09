@@ -1,27 +1,27 @@
-# app/models/link.rb
-
 class Link < ApplicationRecord
-    belongs_to :user
-  # Validações básicas
+  belongs_to :user
+
   validates :original_url, presence: true, format: URI.regexp(%w[http https])
   validates :short_code, presence: true, uniqueness: true
 
-
-  # Este é o comando chave! Ele garante que o método `generate_short_code`
-  # seja executado automaticamente antes de tentar salvar um novo link.
   before_validation :generate_short_code, on: :create
+  before_validation :normalize_url
 
   private
 
-  # Método que gera um código aleatório e único
   def generate_short_code
-    # Garante que o campo só seja preenchido se estiver vazio
     return if self.short_code.present?
-
     self.short_code = SecureRandom.urlsafe_base64(6)
-    # Loop para garantir que o código seja único no banco de dados
     while Link.exists?(short_code: self.short_code)
       self.short_code = SecureRandom.urlsafe_base64(6)
+    end
+  end
+
+  def normalize_url
+    return if original_url.blank?
+
+    unless original_url.starts_with?("http://") || original_url.starts_with?("https://")
+      self.original_url = "http://#{original_url}"
     end
   end
 end
